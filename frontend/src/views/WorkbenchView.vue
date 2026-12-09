@@ -31,6 +31,22 @@
       </article>
     </div>
 
+    <div v-if="meta.key === 'scriptcost'" class="coverage-entry-banner" data-testid="scriptcost-coverage-entry">
+      <div class="coverage-entry-text">
+        <h3>浏览器采样执行覆盖</h3>
+        <p>
+          本模块当前只登记手录的脚本路径与解析 / 执行耗时。新增的「执行覆盖」入口按观察轮次呈现生产版图册
+          首开与点击查看沿线剖面的真实采样，区分本轮没有请求、下载却没执行、进入实际执行范围，
+          未执行片段可直接发起复测并同步到摇树结果待复测清单。
+        </p>
+      </div>
+      <RouterLink class="btn primary coverage-entry-btn" to="/coverage" data-testid="goto-coverage">
+        打开执行覆盖入口
+      </RouterLink>
+    </div>
+
+    <RetestChecklistPanel v-if="meta.key === 'tree'" context="tree" />
+
     <div v-if="crossModuleData" class="cross-module-panel">
       <h3>跨模块关联分析</h3>
       <div class="cross-grid">
@@ -146,6 +162,7 @@ import {
   resetModule as resetModuleService,
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
+import RetestChecklistPanel from '@/components/RetestChecklistPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
@@ -323,6 +340,21 @@ onMounted(reload)
 </script>
 
 <style scoped>
+.coverage-entry-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #f4f9f6, #eef4ff);
+  border: 1px solid #b9d4c4;
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.coverage-entry-text h3 { margin: 0 0 6px; font-size: 15px; color: #173c32; }
+.coverage-entry-text p { margin: 0; font-size: 13px; line-height: 1.7; color: #41564c; max-width: 820px; }
+.coverage-entry-btn { white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; }
 .cross-module-panel, .aggregation-panel, .anomaly-panel {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
